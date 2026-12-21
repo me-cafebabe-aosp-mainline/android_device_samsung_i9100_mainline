@@ -1,0 +1,9 @@
+# Modem
+/dev/block/mmcblk0p8	0440	root	radio
+/dev/ttyACM*		0660	radio	radio
+
+# Modem sysfs
+/sys/devices/platform/modem		modem_power	0660	radio	radio
+/sys/devices/platform/modem		link_active	0220	radio	radio
+/sys/devices/platform/modem		slavewake	0220	radio	radio
+/sys/devices/platform/soc/12580000.usb	ehci_power	0660	radio	radio

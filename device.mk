@@ -11,6 +11,7 @@ TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
 TARGET_MEDIA_C2_HAL := v4l2_codec2
 TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false
 TARGET_POWER_HAL := perfmgr-lineage
+TARGET_RADIO_HAL := mainline
 
 # APEX
 OVERRIDE_PRODUCT_COMPRESSED_APEX := false
@@ -99,6 +100,7 @@ PRODUCT_PACKAGES += \
     fstab.i9100_mainline.ramdisk \
     init.i9100_mainline.rc \
     sensors.conf \
+    ueventd.i9100_mainline.rc \
     zram.rc
 
 $(call soong_config_set,mainline_common_libinit,set_properties_from,devicetree)
@@ -111,6 +113,10 @@ PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(DEVICE_PATH)/overlays/overlay
+
+# Radio
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.radio.modem_image=/dev/block/mmcblk0p8
 
 # Wi-Fi
 PRODUCT_PACKAGES += \

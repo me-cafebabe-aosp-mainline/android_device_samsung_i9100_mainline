@@ -29,3 +29,9 @@ prebuilt_etc {
     sub_dir: "sensors",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "ueventd.i9100_mainline.rc",
+    src: "ueventd.i9100_mainline.rc",
+    vendor: true,
+}

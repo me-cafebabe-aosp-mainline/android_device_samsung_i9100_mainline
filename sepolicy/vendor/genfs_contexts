@@ -20,6 +20,10 @@ genfscon sysfs /bus/iio								u:object_r:vendor_sysfs_iio:s0
 genfscon sysfs /devices/platform/soc/13870000.i2c/i2c-1/1-0019			u:object_r:vendor_sysfs_iio:s0
 genfscon sysfs /devices/platform/soc/138d0000.i2c/i2c-7/7-000c			u:object_r:vendor_sysfs_iio:s0
 
+# Modem
+genfscon sysfs /devices/platform/modem						u:object_r:vendor_sysfs_modem:s0
+genfscon sysfs /devices/platform/soc/12580000.usb/ehci_power			u:object_r:vendor_sysfs_modem:s0
+
 # MicroSD block queue
 genfscon sysfs /devices/platform/soc/12530000.mmc/mmc_host/mmc1			u:object_r:sysfs_devices_block:s0
 
