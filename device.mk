@@ -8,6 +8,8 @@ DEVICE_PATH := device/samsung/i9100_mainline
 # APEX
 OVERRIDE_PRODUCT_COMPRESSED_APEX := false
 
+$(call soong_config_set,libinit,vendor_init_lib,//$(DEVICE_PATH):init_i9100_mainline)
+
 # Inherit from mainline/common
 $(call inherit-product, device/mainline/common/mainline_common.mk)
 
@@ -36,6 +38,8 @@ PRODUCT_PACKAGES += \
     fstab.i9100_mainline \
     fstab.i9100_mainline.ramdisk \
     init.i9100_mainline.rc \
+$(call soong_config_set,mainline_common_libinit,set_properties_from,devicetree)
+
 # Kernel
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 

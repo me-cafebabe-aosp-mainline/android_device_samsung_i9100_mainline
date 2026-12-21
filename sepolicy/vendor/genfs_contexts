@@ -1,0 +1,2 @@
+# DeviceTree
+genfscon sysfs /firmware/devicetree/base/serial-number				u:object_r:vendor_sysfs_dt_model:s0
