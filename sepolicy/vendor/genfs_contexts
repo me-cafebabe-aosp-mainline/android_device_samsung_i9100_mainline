@@ -1,10 +1,17 @@
 # Backlight
 genfscon sysfs /devices/platform/spi-3/spi_master/spi3/spi3.0/backlight		u:object_r:vendor_sysfs_backlight:s0
 
+# Battery
+genfscon sysfs /devices/platform/i2c-9/i2c-9/9-0036/power_supply		u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc/138b0000.i2c/i2c-5/5-0066/max8997-battery/power_supply	u:object_r:sysfs_batteryinfo:s0
+
 # DeviceTree
 genfscon sysfs /firmware/devicetree/base/serial-number				u:object_r:vendor_sysfs_dt_model:s0
 genfscon sysfs /firmware/devicetree/base/soc/i2c@13870000			u:object_r:vendor_sysfs_iio:s0
 genfscon sysfs /firmware/devicetree/base/soc/i2c@138d0000			u:object_r:vendor_sysfs_iio:s0
+
+# Extcon
+genfscon sysfs /devices/platform/soc/138b0000.i2c/i2c-5/5-0066/max8997-muic/extcon	u:object_r:sysfs_extcon:s0
 
 # Graphics
 genfscon sysfs /devices/platform/exynos-drm					u:object_r:sysfs_gpu:s0
@@ -29,3 +36,17 @@ genfscon sysfs /devices/platform/soc/12530000.mmc/mmc_host/mmc1			u:object_r:sys
 
 # Swappiness
 genfscon proc /sys/vm/swappiness						u:object_r:vendor_proc_swappiness:s0
+
+# USB gadget
+genfscon sysfs /devices/platform/soc/12480000.usb/udc				u:object_r:sysfs_udc:s0
+
+# Wakeup sources
+genfscon sysfs /devices/platform/soc/10070000.rtc/wakeup			u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/i2c-9/i2c-9/9-0036/power_supply/max170xx_battery/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/138b0000.i2c/i2c-5/5-0066/max8997-battery/power_supply/max8997_ac/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/138b0000.i2c/i2c-5/5-0066/max8997-battery/power_supply/max8997_pmic/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/138b0000.i2c/i2c-5/5-0066/max8997-battery/power_supply/max8997_usb/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/138b0000.i2c/i2c-5/5-0066/max8997-muic/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/138b0000.i2c/i2c-5/5-0066/max8997-rtc/rtc/rtc0/alarmtimer.0.auto/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/138b0000.i2c/i2c-5/5-0066/max8997-rtc/wakeup	u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/138b0000.i2c/i2c-5/5-0066/wakeup	u:object_r:sysfs_wakeup:s0

@@ -100,6 +100,7 @@ PRODUCT_PACKAGES += \
     fstab.i9100_mainline.ramdisk \
     init.i9100_mainline.rc \
     sensors.conf \
+    init.recovery.i9100_mainline.rc \
     ueventd.i9100_mainline.rc \
     zram.rc
 
