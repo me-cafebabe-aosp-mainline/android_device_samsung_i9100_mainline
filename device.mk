@@ -36,6 +36,9 @@ PRODUCT_PACKAGES += \
     fstab.i9100_mainline \
     fstab.i9100_mainline.ramdisk \
     init.i9100_mainline.rc \
+# Kernel
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # Scoped Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 

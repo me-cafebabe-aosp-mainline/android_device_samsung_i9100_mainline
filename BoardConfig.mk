@@ -38,6 +38,32 @@ TARGET_USERIMAGES_SPARSE_EXT_DISABLED := true
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
+# Kernel
+BOARD_KERNEL_IMAGE_NAME := zImage
+TARGET_KERNEL_CONFIG := exynos_defconfig
+TARGET_KERNEL_CONFIG_EXT := \
+    kernel/mainline/configs/fragments/android-base-pre/common.config \
+    kernel/configs/b/android-6.12/android-base.config \
+    kernel/mainline/configs/fragments/android-base-conditional/CONFIG_ARM-y.config \
+    kernel/mainline/configs/fragments/android-base-conditional/CONFIG_EXT4_FS-y.config \
+    kernel/mainline/configs/fragments/android-base-conditional/CONFIG_F2FS_FS-y.config \
+    kernel/mainline/configs/fragments/common.config \
+    kernel/mainline/configs/fragments/y/fbcon.config \
+    kernel/mainline/configs/fragments/n/go.config \
+    $(DEVICE_PATH)/kconfigs/i9100.config \
+    $(DEVICE_PATH)/kconfigs/fixups.config
+TARGET_KERNEL_SOURCE := kernel/samsung/exynos4
+
+# Kernel modules
+BOARD_VENDOR_KERNEL_MODULES_LOAD := \
+    brcmfmac \
+    brcmfmac-wcc \
+    cdc-acm \
+    hci_uart \
+    s5p-jpeg \
+    s5p-mfc \
+    st_accel_i2c
+
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 4096
 BOARD_USES_METADATA_PARTITION := true
