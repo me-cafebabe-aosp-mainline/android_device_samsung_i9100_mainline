@@ -1,0 +1,8 @@
+## All proprietary files from this list, unless pinned and noted otherwise, are
+## from the stock I9100DXLSD (Android 4.1.2)
+
+# Wi-Fi
+system/etc/wifi/bcmdhd_sta.bin:vendor/firmware/brcm/brcmfmac4330-sdio.samsung,i9100.bin|6278006d84146260371b04637e4cfb39a426e4ff
+system/etc/wifi/bcmdhd_sta.bin:vendor/firmware/brcm/brcmfmac4330-sdio.bin
+system/etc/wifi/nvram_net.txt:vendor/firmware/brcm/brcmfmac4330-sdio.samsung,i9100.txt|092354349fb4e4231f3644b1530a90ffd299a435
+system/etc/wifi/nvram_net.txt_murata:vendor/firmware/brcm/brcmfmac4330-sdio.samsung,i9100.txt.murata|94b92e7d43dcaee83025f7292c920978b01bf2ab

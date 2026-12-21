@@ -1,0 +1,2 @@
+allow hal_wifi_default self:netlink_route_socket { create bind getattr read write nlmsg_read };
+set_prop(hal_wifi_default, vendor_wlan_firmware_prop)

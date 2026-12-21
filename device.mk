@@ -112,6 +112,12 @@ PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 DEVICE_PACKAGE_OVERLAYS += \
     $(DEVICE_PATH)/overlays/overlay
 
+# Wi-Fi
+PRODUCT_PACKAGES += \
+    com.android.hardware.wifi
+
+$(call inherit-product, vendor/samsung/i9100_mainline/i9100_mainline-vendor.mk)
+
 # Scoped Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 

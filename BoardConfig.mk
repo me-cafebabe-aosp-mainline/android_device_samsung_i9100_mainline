@@ -103,3 +103,13 @@ BOARD_RAMDISK_USE_LZ4 := true
 # Recovery
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/configs/fstab.i9100_mainline
 TARGET_RECOVERY_PIXEL_FORMAT := BGRX_8888
+
+# Wi-Fi
+BOARD_KERNEL_CMDLINE += brcmfmac.feature_disable=8192
+BOARD_WLAN_DEVICE := emulator
+WIFI_DRIVER_FW_PATH_PARAM := "/dev/null"
+WIFI_DRIVER_FW_PATH_STA := "/dev/null"
+WIFI_DRIVER_FW_PATH_AP := "/dev/null"
+
+# Vendor
+include vendor/samsung/i9100_mainline/BoardConfigVendor.mk
