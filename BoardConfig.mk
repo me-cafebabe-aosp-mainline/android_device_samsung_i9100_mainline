@@ -42,6 +42,10 @@ BOARD_KERNEL_CMDLINE := \
     s3c2410_wdt.tmr_margin=10 \
     vt.global_cursor_default=0
 
+# Bringup
+BOARD_KERNEL_CMDLINE += androidboot.serialconsole=0
+BOARD_KERNEL_CMDLINE += androidboot.insecure_adb=1
+
 # Display
 TARGET_SCREEN_DENSITY := 240
 
