@@ -8,6 +8,7 @@ DEVICE_PATH := device/samsung/i9100_mainline
 # Options set before mainline_common.mk
 TARGET_ENABLE_FBKEYBOARD := false
 TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
+TARGET_POWER_HAL := perfmgr-lineage
 
 # APEX
 OVERRIDE_PRODUCT_COMPRESSED_APEX := false
@@ -39,6 +40,10 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.lmk.swap_compression_ratio=3 \
     ro.lmk.lowmem_min_oom_score=1001
+
+# Timeouts
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hw_timeout_multiplier=2
 
 # Go
 PRODUCT_IS_GO := true
@@ -79,3 +84,7 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # VINTF
 TARGET_FOLLOWS_LATEST_VINTF_TARGET_LEVEL := true
+
+# Dexopt
+PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed
+PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := speed

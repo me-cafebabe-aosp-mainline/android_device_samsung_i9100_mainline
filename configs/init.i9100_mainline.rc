@@ -17,6 +17,15 @@ on fs
 on late-fs
     mount_all /vendor/etc/fstab.i9100_mainline --late
 
+# Storage
+on init
+    write /sys/block/mmcblk1/queue/scheduler bfq
+    write /sys/block/mmcblk1/queue/iosched/slice_idle 0
+
+# CPU frequency
+on init
+    write /sys/devices/system/cpu/cpufreq/schedutil/rate_limit_us 1000
+
 # Memory
 on boot
     setprop persist.sys.zram_enabled 1

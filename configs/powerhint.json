@@ -1,0 +1,15 @@
+{
+  "Nodes": [
+    {
+      "Name": "CPUMinFreq",
+      "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq",
+      "Values": ["1200000", "1000000", "800000", "200000"],
+      "ResetOnInit": true
+    }
+  ],
+  "Actions": [
+    {"PowerHint": "INTERACTION", "Node": "CPUMinFreq", "Duration": 0, "Value": "800000"},
+    {"PowerHint": "INTERACTIVE", "Node": "CPUMinFreq", "Duration": 3000, "Value": "1200000"},
+    {"PowerHint": "LAUNCH", "Node": "CPUMinFreq", "Duration": 3000, "Value": "1200000"}
+  ]
+}

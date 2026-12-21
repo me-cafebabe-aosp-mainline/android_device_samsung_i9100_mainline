@@ -11,6 +11,9 @@ TARGET_MINIGBM_PLATFORM := generic
 # Mesa
 BOARD_MESA3D_GALLIUM_DRIVERS := lima
 
+# Power HAL
+TARGET_POWER_HAL := perfmgr-lineage
+
 # Inherit from mainline/common
 include device/mainline/common/BoardConfigMainlineCommon.mk
 

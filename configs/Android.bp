@@ -16,3 +16,9 @@ prebuilt_etc {
     sub_dir: "init/hw",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "powerhint.json",
+    src: "powerhint.json",
+    vendor: true,
+}
