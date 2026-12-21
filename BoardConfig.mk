@@ -5,6 +5,12 @@
 
 USES_DEVICE_SAMSUNG_I9100_MAINLINE := true
 
+# Graphics
+TARGET_MINIGBM_PLATFORM := generic
+
+# Mesa
+BOARD_MESA3D_GALLIUM_DRIVERS := lima
+
 # Inherit from mainline/common
 include device/mainline/common/BoardConfigMainlineCommon.mk
 
@@ -32,6 +38,9 @@ BOARD_KERNEL_CMDLINE := \
     s3c2410_wdt.tmr_atboot=1 \
     s3c2410_wdt.tmr_margin=10 \
     vt.global_cursor_default=0
+
+# Display
+TARGET_SCREEN_DENSITY := 240
 
 # Filesystem
 TARGET_USERIMAGES_SPARSE_EXT_DISABLED := true

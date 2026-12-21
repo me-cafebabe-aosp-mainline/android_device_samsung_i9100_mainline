@@ -1,0 +1,2 @@
+# Graphics (drm_hwc)
+vendor.hwc.drmfb.		u:object_r:vendor_hwc_drm_prop:s0

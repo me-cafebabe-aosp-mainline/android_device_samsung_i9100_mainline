@@ -5,6 +5,10 @@
 
 DEVICE_PATH := device/samsung/i9100_mainline
 
+# Options set before mainline_common.mk
+TARGET_ENABLE_FBKEYBOARD := false
+TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
+
 # APEX
 OVERRIDE_PRODUCT_COMPRESSED_APEX := false
 
@@ -24,6 +28,13 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-1024-dalvik-heap.mk)
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := hdpi
 
+# Graphics
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.gralloc.device=/dev/dri/card1 \
+    vendor.gralloc.scanout_linear=true \
+    vendor.hwc.drm.scale_with_gpu=1 \
+    vendor.hwc.drm.fimc_scale=1
+
 # Go
 PRODUCT_IS_GO := true
 
@@ -42,6 +53,10 @@ $(call soong_config_set,mainline_common_libinit,set_properties_from,devicetree)
 
 # Kernel
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
+# Overlays
+DEVICE_PACKAGE_OVERLAYS += \
+    $(DEVICE_PATH)/overlays/overlay
 
 # Scoped Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)

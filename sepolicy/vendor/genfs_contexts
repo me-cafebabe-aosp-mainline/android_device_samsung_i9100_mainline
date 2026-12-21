@@ -1,2 +1,8 @@
+# Backlight
+genfscon sysfs /devices/platform/spi-3/spi_master/spi3/spi3.0/backlight		u:object_r:vendor_sysfs_backlight:s0
+
 # DeviceTree
 genfscon sysfs /firmware/devicetree/base/serial-number				u:object_r:vendor_sysfs_dt_model:s0
+# Graphics
+genfscon sysfs /devices/platform/exynos-drm					u:object_r:sysfs_gpu:s0
+genfscon sysfs /devices/platform/soc/13000000.gpu				u:object_r:sysfs_gpu:s0
