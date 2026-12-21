@@ -1,0 +1,1 @@
+require board=i9100_mainline
