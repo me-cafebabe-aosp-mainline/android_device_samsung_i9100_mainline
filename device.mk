@@ -24,6 +24,14 @@ $(call inherit-product, device/mainline/common/mainline_common.mk)
 TARGET_SCREEN_WIDTH := 480
 TARGET_SCREEN_HEIGHT := 800
 
+# Camera
+PRODUCT_PACKAGES += \
+    android.hardware.camera.front.prebuilt.xml
+
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.camera.device.exynos4-fimc.enabled=false \
+    vendor.camera.mbus_jpeg=false
+
 # Dalvik heap
 $(call inherit-product, frameworks/native/build/phone-xhdpi-1024-dalvik-heap.mk)
 
