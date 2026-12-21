@@ -1,0 +1,3 @@
+allow mediacodec sysfs:dir search;
+allow mediacodec sysfs:lnk_file read;
+allow mediacodec sysfs:file r_file_perms;

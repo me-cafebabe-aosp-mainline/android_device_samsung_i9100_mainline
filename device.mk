@@ -8,6 +8,8 @@ DEVICE_PATH := device/samsung/i9100_mainline
 # Options set before mainline_common.mk
 TARGET_ENABLE_FBKEYBOARD := false
 TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
+TARGET_MEDIA_C2_HAL := v4l2_codec2
+TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false
 TARGET_POWER_HAL := perfmgr-lineage
 
 # APEX
@@ -44,6 +46,21 @@ PRODUCT_SYSTEM_PROPERTIES += \
 # Timeouts
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hw_timeout_multiplier=2
+
+# Media
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/media_codecs_performance.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
+    $(LOCAL_PATH)/configs/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.v4l2_codec2.decoder.supported.h264=true \
+    ro.vendor.v4l2_codec2.decoder.input_buffer_size_kb=2048 \
+    ro.vendor.v4l2_codec2.decoder.h264_output_delay=20 \
+    ro.vendor.v4l2_codec2.decode_concurrent_instances=2 \
+    debug.stagefright.c2-poolmask=0xf50000
+
+PRODUCT_PACKAGES += \
+    linux_firmware_s5p-mfc-v5
 
 # Go
 PRODUCT_IS_GO := true

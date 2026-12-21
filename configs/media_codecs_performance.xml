@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+SPDX-FileCopyrightText: The LineageOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<MediaCodecs>
+    <Settings>
+        <Variant name="slow-cpu" enabled="true" />
+    </Settings>
+    <Decoders>
+        <MediaCodec name="c2.android.avc.decoder" type="video/avc">
+            <Limit name="measured-frame-rate-320x240" range="60-120" />
+            <Limit name="measured-frame-rate-640x360" range="30-60" />
+            <Limit name="measured-frame-rate-1280x720" range="12-24" />
+        </MediaCodec>
+        <MediaCodec name="c2.android.vp8.decoder" type="video/x-vnd.on2.vp8">
+            <Limit name="measured-frame-rate-320x240" range="60-120" />
+            <Limit name="measured-frame-rate-640x360" range="30-50" />
+            <Limit name="measured-frame-rate-1280x720" range="10-20" />
+        </MediaCodec>
+        <MediaCodec name="c2.android.vp9.decoder" type="video/x-vnd.on2.vp9">
+            <Limit name="measured-frame-rate-320x240" range="40-90" />
+            <Limit name="measured-frame-rate-640x360" range="20-40" />
+            <Limit name="measured-frame-rate-1280x720" range="6-12" />
+        </MediaCodec>
+    </Decoders>
+</MediaCodecs>
