@@ -21,3 +21,6 @@
 
 # Vendor
 /dev/block/by-name/vendor /vendor ext4 noatime,ro first_stage_mount
+
+# Swap
+/dev/block/zram0 none swap defaults zramsize=75%

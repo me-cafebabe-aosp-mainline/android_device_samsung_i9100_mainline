@@ -35,6 +35,11 @@ PRODUCT_VENDOR_PROPERTIES += \
     vendor.hwc.drm.scale_with_gpu=1 \
     vendor.hwc.drm.fimc_scale=1
 
+# Memory
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.lmk.swap_compression_ratio=3 \
+    ro.lmk.lowmem_min_oom_score=1001
+
 # Go
 PRODUCT_IS_GO := true
 
@@ -49,7 +54,11 @@ PRODUCT_PACKAGES += \
     fstab.i9100_mainline \
     fstab.i9100_mainline.ramdisk \
     init.i9100_mainline.rc \
+    zram.rc
+
 $(call soong_config_set,mainline_common_libinit,set_properties_from,devicetree)
+
+$(call soong_config_set_bool,mainline_common_libinit,set_dalvik_heap,false)
 
 # Kernel
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
