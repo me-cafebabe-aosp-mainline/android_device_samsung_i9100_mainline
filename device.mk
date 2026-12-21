@@ -25,6 +25,17 @@ PRODUCT_AAPT_PREF_CONFIG := hdpi
 # Go
 PRODUCT_IS_GO := true
 
+# Images
+PRODUCT_BUILD_BOOT_IMAGE := false
+PRODUCT_BUILD_RAMDISK_IMAGE := true
+PRODUCT_BUILD_RECOVERY_IMAGE := true
+PRODUCT_USE_DYNAMIC_PARTITION_SIZE := true
+
+# Init
+PRODUCT_PACKAGES += \
+    fstab.i9100_mainline \
+    fstab.i9100_mainline.ramdisk \
+    init.i9100_mainline.rc \
 # Scoped Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 

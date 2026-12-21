@@ -1,0 +1,23 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Boot
+/dev/block/by-name/boot /boot ext4 noatime recoveryonly
+
+# Misc
+/dev/block/by-name/misc /misc emmc defaults defaults
+
+# Metadata
+/dev/block/by-name/metadata /metadata ext4 nodev,noatime,nosuid,data=journal,commit=1 check,formattable,first_stage_mount,metadata_csum
+
+# System
+/dev/block/by-name/system /system ext4 noatime,ro first_stage_mount
+
+# Userdata
+/dev/block/by-name/userdata /data ext4 nodev,noatime,nosuid latemount,check,quota,formattable
+/dev/block/by-name/userdata /data f2fs nodev,noatime,nosuid,reserve_root=32768 latemount,check,quota,formattable
+
+# Vendor
+/dev/block/by-name/vendor /vendor ext4 noatime,ro first_stage_mount

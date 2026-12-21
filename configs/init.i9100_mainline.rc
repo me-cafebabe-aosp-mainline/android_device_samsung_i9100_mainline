@@ -1,0 +1,13 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+import /vendor/etc/init/hw/init.mainline.rc
+
+# Mount
+on fs
+    mount_all /vendor/etc/fstab.i9100_mainline --early
+
+on late-fs
+    mount_all /vendor/etc/fstab.i9100_mainline --late

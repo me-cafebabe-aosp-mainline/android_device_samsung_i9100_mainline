@@ -1,0 +1,18 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "fstab.i9100_mainline",
+    src: "fstab.i9100_mainline",
+    vendor: true,
+    ramdisk_available: true,
+}
+
+prebuilt_etc {
+    name: "init.i9100_mainline.rc",
+    src: "init.i9100_mainline.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
