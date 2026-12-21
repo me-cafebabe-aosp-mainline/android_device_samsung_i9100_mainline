@@ -62,6 +62,15 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_PACKAGES += \
     linux_firmware_s5p-mfc-v5
 
+# Audio
+PRODUCT_PACKAGES += \
+    alsa-ucm-conf-card-i9100 \
+    alsa-ucm-conf-i9100-hifi
+
+PRODUCT_COPY_FILES += \
+    $(foreach f,configuration product_strategies stream_volumes default_stream_volumes, \
+        $(LOCAL_PATH)/audio/policy/audio_policy_engine_$(f).xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_engine_$(f).xml)
+
 # Go
 PRODUCT_IS_GO := true
 

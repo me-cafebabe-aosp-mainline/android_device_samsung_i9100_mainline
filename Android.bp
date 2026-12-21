@@ -6,3 +6,19 @@
 soong_namespace {
     imports: ["device/mainline/common"],
 }
+
+prebuilt_etc {
+    name: "alsa-ucm-conf-card-i9100",
+    vendor: true,
+    relative_install_path: "alsa/ucm2/conf.d/i9100-audio",
+    src: "audio/ucm2/I9100.conf",
+    filename: "I9100.conf",
+}
+
+prebuilt_etc {
+    name: "alsa-ucm-conf-i9100-hifi",
+    vendor: true,
+    relative_install_path: "alsa/ucm2/Samsung/i9100",
+    src: "audio/ucm2/HiFi.conf",
+    filename: "HiFi.conf",
+}
