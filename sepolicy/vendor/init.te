@@ -1,0 +1,2 @@
+allow init vendor_sysfs_backlight:file setattr;
+allow init vendor_sysfs_kbd_backlight:file setattr;

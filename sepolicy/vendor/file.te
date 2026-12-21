@@ -1,1 +1,2 @@
 type vendor_proc_swappiness, fs_type, proc_type;
+type vendor_sysfs_kbd_backlight, fs_type, sysfs_type;
