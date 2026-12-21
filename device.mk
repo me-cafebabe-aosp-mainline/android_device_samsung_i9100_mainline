@@ -98,6 +98,7 @@ PRODUCT_PACKAGES += \
     fstab.i9100_mainline \
     fstab.i9100_mainline.ramdisk \
     init.i9100_mainline.rc \
+    sensors.conf \
     zram.rc
 
 $(call soong_config_set,mainline_common_libinit,set_properties_from,devicetree)

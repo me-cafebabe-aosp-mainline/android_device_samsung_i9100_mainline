@@ -3,6 +3,9 @@ genfscon sysfs /devices/platform/spi-3/spi_master/spi3/spi3.0/backlight		u:objec
 
 # DeviceTree
 genfscon sysfs /firmware/devicetree/base/serial-number				u:object_r:vendor_sysfs_dt_model:s0
+genfscon sysfs /firmware/devicetree/base/soc/i2c@13870000			u:object_r:vendor_sysfs_iio:s0
+genfscon sysfs /firmware/devicetree/base/soc/i2c@138d0000			u:object_r:vendor_sysfs_iio:s0
+
 # Graphics
 genfscon sysfs /devices/platform/exynos-drm					u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/soc/13000000.gpu				u:object_r:sysfs_gpu:s0
@@ -11,6 +14,11 @@ genfscon sysfs /devices/platform/soc/13000000.gpu				u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/soc/13890000.i2c/i2c-3/3-004a/modalias			u:object_r:vendor_sysfs_iio:s0
 genfscon sysfs /devices/platform/gpio-keys/modalias				u:object_r:vendor_sysfs_iio:s0
 genfscon sysfs /devices/platform/gpio-keys/wakeup				u:object_r:sysfs_wakeup:s0
+
+# IIO
+genfscon sysfs /bus/iio								u:object_r:vendor_sysfs_iio:s0
+genfscon sysfs /devices/platform/soc/13870000.i2c/i2c-1/1-0019			u:object_r:vendor_sysfs_iio:s0
+genfscon sysfs /devices/platform/soc/138d0000.i2c/i2c-7/7-000c			u:object_r:vendor_sysfs_iio:s0
 
 # MicroSD block queue
 genfscon sysfs /devices/platform/soc/12530000.mmc/mmc_host/mmc1			u:object_r:sysfs_devices_block:s0

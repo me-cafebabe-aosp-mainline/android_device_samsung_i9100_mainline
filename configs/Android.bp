@@ -22,3 +22,10 @@ prebuilt_etc {
     src: "powerhint.json",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "sensors.conf",
+    src: "sensors.conf",
+    sub_dir: "sensors",
+    vendor: true,
+}
