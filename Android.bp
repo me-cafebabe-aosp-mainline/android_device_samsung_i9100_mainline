@@ -22,3 +22,15 @@ prebuilt_etc {
     src: "audio/ucm2/HiFi.conf",
     filename: "HiFi.conf",
 }
+
+prebuilt_usr_keylayout {
+    name: "gpio-keys.kl",
+    src: "keylayout/gpio-keys.kl",
+    vendor: true,
+}
+
+prebuilt_usr_keylayout {
+    name: "tm2-touchkey.kl",
+    src: "keylayout/tm2-touchkey.kl",
+    vendor: true,
+}

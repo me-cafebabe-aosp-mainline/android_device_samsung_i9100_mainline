@@ -71,6 +71,11 @@ PRODUCT_COPY_FILES += \
     $(foreach f,configuration product_strategies stream_volumes default_stream_volumes, \
         $(LOCAL_PATH)/audio/policy/audio_policy_engine_$(f).xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_engine_$(f).xml)
 
+# Keys
+PRODUCT_PACKAGES += \
+    gpio-keys.kl \
+    tm2-touchkey.kl
+
 # Go
 PRODUCT_IS_GO := true
 

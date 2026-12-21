@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+key 158   BACK         VIRTUAL
+key 139   APP_SWITCH   VIRTUAL
