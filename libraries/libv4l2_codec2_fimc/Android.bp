@@ -1,0 +1,21 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Linked into libv4l2_codec2_v4l2 through its tiled_converter Soong config variable.
+cc_library_static {
+    name: "libv4l2_codec2_fimc",
+    vendor: true,
+    srcs: ["FimcDetiler.cpp"],
+    header_libs: ["//external/v4l2_codec2:libv4l2_codec2_tiled_converter_headers"],
+    shared_libs: [
+        "libbase",
+        "liblog",
+    ],
+    whole_static_libs: ["libfimc_m2m"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

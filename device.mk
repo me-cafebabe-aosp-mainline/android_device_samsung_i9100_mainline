@@ -47,6 +47,10 @@ PRODUCT_VENDOR_PROPERTIES += \
     vendor.hwc.drm.scale_with_gpu=1 \
     vendor.hwc.drm.fimc_scale=1
 
+$(call soong_config_set,drm_hwcomposer_upstream,layer_converter,//$(DEVICE_PATH):libhwc_fimc)
+# /dev/video* is media:camera
+$(call soong_config_set,drm_hwcomposer_upstream,apex_init_rc_extra_groups,camera)
+
 # Memory
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.lmk.swap_compression_ratio=3 \
@@ -67,6 +71,8 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.v4l2_codec2.decoder.h264_output_delay=20 \
     ro.vendor.v4l2_codec2.decode_concurrent_instances=2 \
     debug.stagefright.c2-poolmask=0xf50000
+
+$(call soong_config_set,v4l2_codec2,tiled_converter,//$(DEVICE_PATH):libv4l2_codec2_fimc)
 
 PRODUCT_PACKAGES += \
     linux_firmware_s5p-mfc-v5

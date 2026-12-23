@@ -1,0 +1,25 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Linked into drm_hwcomposer through its layer_converter Soong config variable.
+cc_library_static {
+    name: "libhwc_fimc",
+    vendor: true,
+    srcs: ["FimcScaler.cpp"],
+    header_libs: ["drm_hwcomposer_headers_upstream"],
+    shared_libs: [
+        "libcutils",
+        "libdrm",
+        "libhardware",
+        "liblog",
+        "libutils",
+    ],
+    whole_static_libs: ["libfimc_m2m"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    cppflags: ["-DLOG_TAG=\"drmhwc\""],
+}
