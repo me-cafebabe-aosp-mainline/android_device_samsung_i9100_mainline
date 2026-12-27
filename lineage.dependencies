@@ -4,6 +4,10 @@
     "target_path": "device/mainline/common"
   },
   {
+    "repository": "android_hardware_samsung_u-boot",
+    "target_path": "hardware/samsung/u-boot"
+  },
+  {
     "repository": "android_kernel_mainline_configs",
     "target_path": "kernel/mainline/configs"
   },

@@ -108,6 +108,10 @@ BOARD_RAMDISK_USE_LZ4 := true
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/configs/fstab.i9100_mainline
 TARGET_RECOVERY_PIXEL_FORMAT := BGRX_8888
 
+# U-Boot
+TARGET_UBOOT_CONFIG := trats_defconfig
+TARGET_UBOOT_SOURCE := hardware/samsung/u-boot
+
 # Wi-Fi
 BOARD_KERNEL_CMDLINE += brcmfmac.feature_disable=8192
 BOARD_WLAN_DEVICE := emulator
